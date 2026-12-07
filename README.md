@@ -4,14 +4,9 @@
 
 **A cGAN trained on MNIST that lets you pick a digit from 0 to 9 and draws it for you**
 
-![github stars](https://img.shields.io/github/stars/matusstas/cgan?style=social)
-![python](https://img.shields.io/badge/python-3-blue)
-![tensorflow](https://img.shields.io/badge/tensorflow-2-orange)
 ![github clones](https://img.shields.io/badge/clones-50%2B-blueviolet)
-![demo](https://img.shields.io/badge/demo-available-orange)
-![contributors](https://img.shields.io/github/contributors/matusstas/cgan)
 ![license](https://img.shields.io/github/license/matusstas/cgan)
-![last commit](https://img.shields.io/github/last-commit/matusstas/cgan)
+![last commit](https://img.shields.io/badge/last%20commit-december%202026-green)
 
 [Try the live demo](https://huggingface.co/spaces/matusstas/cGAN) | [See the training run](https://wandb.ai/matusstas/GAN?workspace=user-matusstas) | [Open the notebook](./cgan.ipynb)
 
