@@ -4,7 +4,7 @@
 
 **A cGAN trained on MNIST that lets you pick a digit from 0 to 9 and draws it for you**
 
-![github clones](https://img.shields.io/badge/clones-50%2B-blueviolet)
+![github clones](https://img.shields.io/badge/clones-250%2B-blueviolet)
 ![license](https://img.shields.io/github/license/matusstas/cgan)
 ![last commit](https://img.shields.io/badge/last%20commit-december%202026-green)
 
