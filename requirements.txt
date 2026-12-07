@@ -1,0 +1,7 @@
+# The notebook uses the legacy Keras optimizers, which need TensorFlow 2.11 - 2.15 (Python 3.9 - 3.11)
+tensorflow>=2.11,<2.16
+numpy
+matplotlib
+# Only needed for training in the notebook
+wandb>=0.15
+humanize

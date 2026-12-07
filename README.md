@@ -37,12 +37,24 @@ Clone the repository and install the dependencies.
 ```bash
 git clone https://github.com/matusstas/cGAN.git
 cd cGAN
-pip install "tensorflow<2.16" numpy matplotlib
+pip install -r requirements.txt
 ```
 
-The notebook uses the legacy Keras optimizers, so a TensorFlow version older than 2.16 is the safest choice.
+The notebook uses the legacy Keras optimizers, so it needs a TensorFlow version older than 2.16, which runs on Python 3.9 to 3.11. If you only want to generate digits with `generate.py`, any recent TensorFlow version works.
 
-### Generate your own digits
+### Generate digits from the command line
+
+The `generate.py` script loads the pretrained generator and saves a grid of new digits as a PNG image. Each row contains one digit.
+
+```bash
+python generate.py --digit 7                     # ten new sevens
+python generate.py --digit 0 1 2 3 --count 8     # eight images of each digit
+python generate.py --seed 42 --out grid.png      # all digits from 0 to 9, reproducible
+```
+
+Run `python generate.py --help` to see all options.
+
+### Generate your own digits in Python
 
 The generator takes two inputs. The first one is a random noise vector with 100 values and the second one is the digit you want to get.
 
@@ -70,6 +82,8 @@ plt.show()
 ```
 
 Change the value of `digit` and run it again to get a different number. Because the noise is random, you will see a new set of handwriting styles every time.
+
+TensorFlow 2.16 and newer cannot load `cgan.h5` with `load_model`. In that case use `from generate import load_generator` and `generator = load_generator("cgan.h5")` instead, which rebuilds the model and loads only its weights.
 
 ### Load the full GAN from checkpoints
 
@@ -158,10 +172,12 @@ This image shows how the generated digits improved over time. In the first epoch
 
 ```
 cGAN/
-├── cgan.ipynb       Full notebook with data loading, models, training and evaluation
-├── cgan.h5          Pretrained generator saved in HDF5 format
-├── checkpoints/     Weights of the full GAN including the discriminator
-├── docs/            Images used in this README
+├── cgan.ipynb        Full notebook with data loading, models, training and evaluation
+├── cgan.h5           Pretrained generator saved in HDF5 format
+├── generate.py       Command line script that generates digits with the pretrained generator
+├── requirements.txt  Python dependencies
+├── checkpoints/      Weights of the full GAN including the discriminator and optimizer state
+├── docs/             Images used in this README
 └── LICENSE
 ```
 
@@ -181,12 +197,11 @@ No, you do not. Generating images with the pretrained generator is fast on a nor
 
 **Can I train this cGAN on my own dataset?**
 
-Yes, you can. Change the dataset name, the image shape and the number of classes at the top of the notebook. For bigger or color images you will probably also need to adjust the layers of the generator and the discriminator.
+Yes, you can. The notebook loads its data from `tf.keras.datasets`, so switching to Fashion MNIST is as easy as setting `DATASET_NAME = "fashion_mnist"` at the top of the notebook. For other datasets, change the loading code, the image shape and the number of classes. For bigger or color images you will probably also need to adjust the layers of the generator and the discriminator.
 
 ## Ideas for the future
 
 - Train the same model on Fashion MNIST to generate clothes instead of digits
-- Add a small script so you can generate images from the command line
 - Compare the results with other GAN types such as DCGAN or WGAN
 
 If you have an idea or you find a bug, feel free to open an issue or send a pull request. Every contribution is welcome.
